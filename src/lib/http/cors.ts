@@ -22,7 +22,7 @@ export function corsHeaders(origin: string | undefined): Record<string, string> 
   return {
     "Access-Control-Allow-Origin": o,
     "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-Requested-With, X-App-Id, X-View-As-User",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-Requested-With, X-App-Id",
     "Access-Control-Expose-Headers": "Retry-After, X-Gateway-Service, X-Gateway-Latency-Ms",
     "Access-Control-Max-Age": "86400",
     ...(o !== "*" ? { Vary: "Origin" } : {}),
@@ -38,7 +38,7 @@ export function jeffCorsMiddleware() {
   return cors({
     origin: (origin) => resolveCorsOrigin(origin),
     allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
-    allowHeaders: ["Content-Type", "Authorization", "Accept", "X-Requested-With", "X-App-Id", "X-View-As-User"],
+    allowHeaders: ["Content-Type", "Authorization", "Accept", "X-Requested-With", "X-App-Id"],
     exposeHeaders: ["Retry-After", "X-Gateway-Service", "X-Gateway-Latency-Ms"],
     maxAge: 86400,
   });

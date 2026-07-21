@@ -73,7 +73,6 @@ export async function verifyAccess(
   method: string,
   apiPath: string,
   appId?: string | null,
-  viewAsUser?: string | null,
 ): Promise<{ username: string; allowed: boolean } | Response> {
   const m = method.toUpperCase();
   const path = normalizePath(apiPath);
@@ -97,7 +96,6 @@ export async function verifyAccess(
         Accept: "application/json",
         ...(header ? { Authorization: header } : {}),
         ...(appId?.trim() ? { "X-App-Id": appId.trim() } : {}),
-        ...(viewAsUser?.trim() ? { "X-View-As-User": viewAsUser.trim() } : {}),
       },
       body: JSON.stringify({
         method: m,
@@ -140,7 +138,6 @@ export function apiAuthGuard<E extends AuthGuardEnv>(): MiddlewareHandler<{ Bind
       c.req.method,
       path,
       c.req.header("X-App-Id") ?? c.req.query("app"),
-      c.req.header("X-View-As-User"),
     );
     if (result instanceof Response) return result;
     c.set("authUser", result.username);
